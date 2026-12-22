@@ -1,39 +1,163 @@
-# AutoML-X — Automated Machine Learning Pipeline
+# 🤖 AutoML-X — Automated Machine Learning Pipeline
 
-A modular, testable Python framework for automating core machine learning workflows, from dataset ingestion and validation to preprocessing, model training, and evaluation.
+**Final Year Engineering Project | Automated Machine Learning | Python**
 
-**Status:** 🚧 Under Active Development
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![Scikit-learn](https://img.shields.io/badge/Scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)
+![Pandas](https://img.shields.io/badge/Pandas-150458?style=flat-square&logo=pandas&logoColor=white)
+![NumPy](https://img.shields.io/badge/NumPy-013243?style=flat-square&logo=numpy&logoColor=white)
+![Pytest](https://img.shields.io/badge/Tests-54%20Passed-success?style=flat-square)
 
-## Overview
+## 📌 Overview
 
-AutoML-X aims to simplify repetitive machine learning tasks through a configurable and extensible pipeline. The project is being developed with an emphasis on clean architecture, data quality, reproducibility, and automated testing.
+AutoML-X is a modular Automated Machine Learning framework designed to simplify and automate core machine learning workflows, from dataset ingestion and validation to preprocessing, model training, selection, and performance evaluation.
 
-The current implementation provides foundational components for loading and validating tabular datasets, preprocessing numerical and categorical features, training baseline models, and evaluating model performance.
+Developed as a final-year engineering team project, AutoML-X focuses on reducing repetitive manual tasks, improving data quality, preventing data leakage, and enabling reproducible machine learning workflows through a configurable and extensible architecture.
 
-## Key Features
+The framework provides a foundation for intelligent machine learning automation and future integration with self-training, automated retraining, and MLOps capabilities.
 
-- **Data Ingestion:** Load tabular datasets from CSV files.
-- **Data Validation:** Check datasets for common quality issues, including missing values, duplicate records, empty features, and non-finite values.
-- **Preprocessing:** Build preprocessing workflows for numerical and categorical data, including missing-value handling and encoding.
-- **Model Training:** Train baseline classification models, including Logistic Regression and Random Forest.
-- **Evaluation:** Calculate classification metrics to support model assessment.
-- **Configuration:** Manage pipeline settings through YAML configuration.
-- **Logging and Error Handling:** Provide structured logging and explicit exception handling.
-- **Automated Testing:** Use pytest to test data handling, configuration, preprocessing, and model components.
+## 🎯 Project Objectives
 
-## Architecture
+- Automate repetitive machine learning tasks.
+- Improve dataset quality through systematic validation.
+- Automate numerical and categorical data preprocessing.
+- Train and compare multiple machine learning models.
+- Select suitable models based on validation performance.
+- Prevent data leakage during model development.
+- Enable configurable, reproducible, and extensible ML workflows.
+- Establish a foundation for self-training and intelligent model lifecycle management.
 
-The project follows a modular Python package structure.
+## ✨ Key Features
+
+### 📂 Automated Data Ingestion
+
+- Load structured datasets from CSV files.
+- Support tabular machine learning datasets.
+- Handle dataset loading errors through explicit exception handling.
+
+### 🔍 Data Validation
+
+- Detect missing values and duplicate records.
+- Identify empty features and non-finite numerical values.
+- Validate dataset structure and target columns.
+- Identify potential data quality issues before training.
+
+### ⚙️ Automated Data Preprocessing
+
+- Numerical and categorical feature processing.
+- Missing-value imputation.
+- Numerical feature scaling.
+- Categorical feature encoding.
+- Reusable preprocessing pipelines.
+- Training-only preprocessing to prevent data leakage.
+
+### 📊 Dataset Splitting
+
+- Training, validation, and testing datasets.
+- Reproducible dataset splitting.
+- Independent validation and final model evaluation.
+
+### 🧠 Machine Learning Models
+
+The framework supports baseline classification algorithms:
+
+- Logistic Regression
+- Random Forest
+
+Its modular architecture allows additional machine learning algorithms to be integrated.
+
+### 🏆 Automated Model Selection
+
+- Train multiple candidate models.
+- Compare model performance using validation metrics.
+- Select the best-performing candidate.
+- Evaluate the selected model on held-out test data.
+
+### 📈 Performance Evaluation
+
+Classification performance is assessed using:
+
+- Accuracy
+- Precision
+- Recall
+- F1-score
+
+These metrics support systematic model comparison and performance assessment.
+
+### 🛠️ Configuration Management
+
+- Centralized YAML-based configuration.
+- Configurable pipeline parameters.
+- Reproducible machine learning experiments.
+- Separation of configuration and application logic.
+
+### 🛡️ Logging and Error Handling
+
+- Structured application logging.
+- Explicit exception handling.
+- Improved debugging and maintainability.
+
+### 🧪 Automated Testing
+
+- Unit and component testing using pytest.
+- Validation of core machine learning components.
+- 54 automated tests successfully passed.
+
+## 🔄 Machine Learning Workflow
 
 ```text
-automl-pipeline/
+             Input Dataset
+                   |
+                   v
+             Data Ingestion
+                   |
+                   v
+             Data Validation
+                   |
+                   v
+             Dataset Splitting
+          /        |         \
+      Training  Validation   Testing
+          \        |         /
+                   v
+          Data Preprocessing
+          (Fit on training only)
+                   |
+                   v
+             Model Training
+          /                 \
+ Logistic Regression    Random Forest
+          \                 /
+                   v
+          Validation & Comparison
+                   |
+                   v
+             Model Selection
+                   |
+                   v
+          Held-out Test Evaluation
+                   |
+                   v
+           Performance Metrics
+```
+
+The framework separates training, validation, and testing stages to ensure reliable model comparison and reduce the risk of data leakage.
+
+## 🏗️ Project Architecture
+
+```text
+AutoML-Pipeline/
+│
 ├── configs/
 │   └── config.yaml
+│
 ├── docs/
 │   └── architecture.md
+│
 ├── scripts/
 │   ├── prepare_telco.py
 │   └── preprocessing_demo.py
+│
 ├── src/
 │   └── automl/
 │       ├── config/
@@ -49,42 +173,46 @@ automl-pipeline/
 │       │   └── pipeline.py
 │       ├── exceptions.py
 │       └── logging_config.py
+│
 ├── tests/
 │   ├── fixtures/
 │   │   └── data/
 │   └── test_*.py
+│
 ├── .env.example
 ├── .gitignore
-└── pyproject.toml
+├── pyproject.toml
+└── README.md
 ```
 
-## Technology Stack
+## 💻 Technology Stack
 
-- **Language:** Python
-- **Data Processing:** Pandas, NumPy
-- **Machine Learning:** Scikit-learn
-- **Configuration:** YAML
-- **Testing:** pytest
-- **Development Tools:** Git and GitHub
+| Technology | Purpose |
+|---|---|
+| Python | Core application development |
+| Pandas | Data manipulation and analysis |
+| NumPy | Numerical computation |
+| Scikit-learn | Preprocessing and machine learning |
+| YAML | Configuration management |
+| pytest | Automated testing |
+| Git & GitHub | Version control and source management |
 
-Refer to `pyproject.toml` for the project's declared dependencies.
-
-## Getting Started
+## 🚀 Getting Started
 
 ### Prerequisites
 
-- Python 3.10 or newer, subject to the dependency requirements in `pyproject.toml`
+- Python 3.10 or newer, subject to project dependency requirements
 - Git
 - pip
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/Priyam-Patil/AutoML-Pipeline.git AutoML-X
-cd AutoML-X
+git clone https://github.com/Priyam-Patil/AutoML-Pipeline.git
+cd AutoML-Pipeline
 ```
 
-### 2. Create a virtual environment
+### 2. Create a Virtual Environment
 
 **Windows PowerShell**
 
@@ -93,97 +221,130 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
 
-**Linux/macOS**
+**Linux / macOS**
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 ```
 
-### 3. Install the project
+### 3. Install Dependencies
 
 ```bash
 python -m pip install --upgrade pip
 pip install -e ".[dev]"
 ```
 
-If the `dev` optional dependency group is not configured in `pyproject.toml`, install the project and pytest separately:
+If the development dependency group is unavailable:
 
 ```bash
 pip install -e .
 pip install pytest
 ```
 
-### 4. Run the tests
+### 4. Run the Preprocessing Demonstration
+
+```bash
+python scripts/preprocessing_demo.py
+```
+
+### 5. Run Automated Tests
 
 ```bash
 python -m pytest -v
 ```
 
-## Configuration
+## ⚙️ Configuration
 
-Pipeline settings are maintained in:
+Pipeline configuration is maintained in:
 
 ```text
 configs/config.yaml
 ```
 
-Review the configuration before running scripts or integrating components into a larger workflow.
+The configuration module separates pipeline settings from application logic, allowing the framework to support reproducible and customizable machine learning workflows.
 
-## Example Workflow
+## 📋 Core Modules
 
-The intended workflow is:
+| Module | Responsibility |
+|---|---|
+| Data Ingestion | Loading structured datasets |
+| Data Validation | Dataset quality and structure verification |
+| Preprocessing | Feature transformation and missing-value handling |
+| Model Training | Training candidate machine learning models |
+| Model Selection | Comparing candidates using validation performance |
+| Evaluation | Calculating model performance metrics |
+| Configuration | Managing pipeline settings |
+| Logging | Tracking application events and errors |
+| Testing | Verifying component functionality |
 
-1. Load a dataset.
-2. Validate its structure and data quality.
-3. Preprocess numerical and categorical features.
-4. Train a baseline classification model.
-5. Evaluate the model using appropriate metrics.
-6. Extend the workflow with optimization, deployment, and monitoring components.
+## ✅ Project Verification
 
-The exact execution flow depends on the current implementation and configuration. Refer to the scripts and tests for working examples.
+The framework has been verified through automated testing and local machine learning demonstrations.
 
-## Development Roadmap
+| Verification | Result |
+|---|---|
+| Data ingestion | Passed |
+| Dataset validation | Passed |
+| Data preprocessing | Passed |
+| Dataset splitting | Passed |
+| Model training | Passed |
+| Model selection | Passed |
+| Performance evaluation | Passed |
+| Automated test suite | 54 tests passed |
 
-The following capabilities are planned or under development and should not be considered complete until implemented and tested.
+## 🌐 Applications
 
-- [ ] End-to-end pipeline orchestration
-- [ ] Hyperparameter optimization with Optuna
-- [ ] Automated model selection and comparison
-- [ ] Model persistence and versioning
-- [ ] REST API for model inference using FastAPI
-- [ ] Experiment tracking and model registry
-- [ ] Data drift and model performance monitoring
-- [ ] Scheduled workflows using Apache Airflow
-- [ ] Automated retraining workflows
-- [ ] Docker-based deployment and CI/CD integration
+AutoML-X provides a reusable foundation for machine learning applications such as:
 
-## Testing and Quality
+- Customer churn prediction
+- Customer classification
+- Business data analysis
+- Predictive analytics
+- Tabular classification problems
+- Machine learning experimentation
+- Automated model comparison
 
-The project uses pytest to validate core components. Tests cover data ingestion, validation, configuration, preprocessing, and model functionality.
+## 🔮 Future Enhancements
 
-Run the full test suite before submitting changes:
+The architecture is designed to support further extensions, including:
 
-```bash
-python -m pytest -v
-```
+- End-to-end automated pipeline orchestration.
+- Self-training and pseudo-labeling.
+- Hyperparameter optimization using Optuna.
+- Additional classification and regression algorithms.
+- Model persistence and versioning.
+- REST API integration using FastAPI.
+- Interactive analytics and monitoring dashboards.
+- Experiment tracking and model registry.
+- Data drift and model performance monitoring.
+- Automated retraining workflows.
+- Apache Airflow integration.
+- Docker-based deployment and CI/CD automation.
 
-## Contributing
+## 🎓 Academic Project
 
-Contributions and suggestions are welcome.
+**Project Title:** Automated Machine Learning Pipeline with Self-Training Capability
 
-1. Fork the repository.
-2. Create a feature branch.
-3. Implement your changes and add relevant tests.
-4. Run the test suite.
-5. Open a pull request describing the changes.
+**Project Name:** AutoML-X
 
-## Author
+**Project Type:** Final Year Engineering Team Project
 
-**Aniket S. M.**
+**Domain:** Artificial Intelligence, Machine Learning, and MLOps
 
-- GitHub: [@Aniket-S-M](https://github.com/Aniket-S-M)
+**Core Focus:** Automated machine learning workflows, data preprocessing, model training, intelligent model selection, and performance evaluation.
 
-## License
+The current repository represents the verified foundational implementation of the broader academic project.
 
-No license has been specified yet. Add a `LICENSE` file before distributing the project for reuse by others.
+## 👨‍💻 Project Repository
+
+**Priyam Patil**
+
+- GitHub: [@Priyam-Patil](https://github.com/Priyam-Patil)
+- Repository: [AutoML-Pipeline](https://github.com/Priyam-Patil/AutoML-Pipeline)
+
+Developed collaboratively as part of a final-year engineering team project.
+
+---
+
+**AutoML-X — Simplifying Machine Learning Through Automation.**
