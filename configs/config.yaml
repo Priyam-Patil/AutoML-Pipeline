@@ -17,7 +17,7 @@ training:
 
 optimization:
   enabled: false
-  n_trials: 25
+  n_trials: 5
   timeout_seconds:
   direction: maximize
 
@@ -29,4 +29,4 @@ monitoring:
   threshold: 0.1
 
 registry:
-  path: models/registry
+  path: artifacts/registry

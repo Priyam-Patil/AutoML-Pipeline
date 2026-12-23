@@ -39,11 +39,20 @@ class TrainingConfig(BaseModel):
     metric: str = "accuracy"
 
 
+class SelfTrainingConfig(BaseModel):
+    """Confidence-based pseudo-labeling controls."""
+
+    enabled: bool = False
+    confidence_threshold: float = Field(default=0.9, ge=0.0, le=1.0)
+    max_iterations: int = Field(default=5, ge=1)
+    minimum_samples_per_iteration: int = Field(default=1, ge=1)
+
+
 class OptimizationConfig(BaseModel):
     """Optuna configuration contract; implementation comes later."""
 
     enabled: bool = False
-    n_trials: int = Field(default=25, ge=1)
+    n_trials: int = Field(default=5, ge=1, le=100)
     timeout_seconds: int | None = Field(default=None, gt=0)
     direction: Literal["minimize", "maximize"] = "maximize"
 
@@ -64,7 +73,7 @@ class MonitoringConfig(BaseModel):
 class RegistryConfig(BaseModel):
     """Versioned model registry location."""
 
-    path: Path = Path("models/registry")
+    path: Path = Path("artifacts/registry")
 
 
 class Settings(BaseModel):
@@ -73,6 +82,7 @@ class Settings(BaseModel):
     project: ProjectConfig = Field(default_factory=ProjectConfig)
     data: DataConfig = Field(default_factory=DataConfig)
     training: TrainingConfig = Field(default_factory=TrainingConfig)
+    self_training: SelfTrainingConfig = Field(default_factory=SelfTrainingConfig)
     optimization: OptimizationConfig = Field(default_factory=OptimizationConfig)
     model: ModelConfig = Field(default_factory=ModelConfig)
     monitoring: MonitoringConfig = Field(default_factory=MonitoringConfig)

@@ -11,6 +11,7 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
 
 from automl.config.settings import Settings
+from automl.models.optimization import OptimizedCandidate, optimize_classifier
 from automl.evaluation.metrics import (
     ClassificationMetrics,
     evaluate_classifier,
@@ -42,6 +43,7 @@ class TrainingResult:
     best_model: ClassifierMixin
     test_metrics: ClassificationMetrics
     failed_models: dict[str, str]
+    optimized_candidates: dict[str, OptimizedCandidate]
 
 
 def build_classification_models(
@@ -60,7 +62,7 @@ def build_classification_models(
         "random_forest": RandomForestClassifier(
             n_estimators=200,
             random_state=random_seed,
-            n_jobs=-1,
+            n_jobs=1,
         ),
     }
 
@@ -165,6 +167,28 @@ def train_models(
                 model_name,
             )
 
+    optimized_candidates: dict[str, OptimizedCandidate] = {}
+    if settings.optimization.enabled:
+        for model_name in candidate_models:
+            try:
+                candidate = optimize_classifier(
+                    model_name,
+                    preprocessed_data.X_train,
+                    preprocessed_data.y_train.to_numpy(),
+                    preprocessed_data.X_validation,
+                    preprocessed_data.y_validation.to_numpy(),
+                    settings.training.metric,
+                    settings.optimization,
+                    settings.random_seed,
+                )
+                optimized_candidates[model_name] = candidate
+                candidate_key = f"{model_name}_optimized"
+                trained_models[candidate_key] = candidate.model
+                validation_results[candidate_key] = candidate.validation_metrics
+            except Exception as exc:
+                failed_models[f"{model_name}_optimized"] = str(exc)
+                logger.exception("Optimization failed for '%s'", model_name)
+
     if not validation_results:
         details = "; ".join(
             f"{name}: {error}"
@@ -207,6 +231,7 @@ def train_models(
         best_model=best_model,
         test_metrics=test_metrics,
         failed_models=failed_models,
+        optimized_candidates=optimized_candidates,
     )
 
 

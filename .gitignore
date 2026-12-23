@@ -12,3 +12,5 @@ data/raw/
 data/processed/
 models/artifacts/
 models/registry/
+artifacts/
+*.joblib

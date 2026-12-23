@@ -14,7 +14,7 @@ def test_defaults_are_available():
     assert settings.target_column == "target"
     assert settings.test_size == 0.2
     assert settings.validation_size == 0.2
-    assert settings.model_registry_path == Path("models/registry")
+    assert settings.model_registry_path == Path("artifacts/registry")
 
 
 def test_config_yaml_loads():
@@ -23,7 +23,7 @@ def test_config_yaml_loads():
     assert settings.project.name == "automl-pipeline"
     assert settings.data.input_path == Path("data/raw/dataset.csv")
     assert settings.data.raw_path == Path("data/raw")
-    assert settings.optimization.n_trials == 25
+    assert settings.optimization.n_trials == 5
     assert settings.monitoring.threshold == 0.1
 
 
@@ -31,7 +31,7 @@ def test_missing_config_path_uses_defaults(tmp_path):
     settings = load_settings(tmp_path / "missing.yaml")
 
     assert settings.project_name == "automl-pipeline"
-    assert settings.registry.path == Path("models/registry")
+    assert settings.registry.path == Path("artifacts/registry")
 
 
 def test_invalid_split_size_is_rejected():

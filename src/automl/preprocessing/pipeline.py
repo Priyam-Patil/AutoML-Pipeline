@@ -16,6 +16,7 @@ from sklearn.preprocessing import OneHotEncoder, StandardScaler
 from automl.config.settings import Settings
 from automl.exceptions import DataValidationError
 from automl.logging_config import get_logger
+from automl.monitoring import summarize_features
 
 
 logger = get_logger(__name__)
@@ -54,6 +55,7 @@ class PreprocessingResult:
     y_test: pd.Series
     preprocessor: ColumnTransformer
     feature_metadata: FeatureMetadata
+    training_reference: dict | None = None
 
 
 def split_features_target(
@@ -175,6 +177,7 @@ def preprocess_dataset(data_frame: pd.DataFrame, settings: Settings) -> Preproce
             categorical_columns=categorical_columns,
             transformed_feature_names=feature_names,
         ),
+        training_reference=summarize_features(split.X_train),
     )
 
 
